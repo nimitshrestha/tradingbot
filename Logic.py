@@ -13,7 +13,7 @@ from handler import find_atm_option, monitor_trade
 
 # ---------------- CONFIG ----------------
 DRY_RUN = False   # <--- Toggle this for dry run vs live trading
-LOTS = 2          # Fixed 2 lots (from client)
+LOTS = 2
 STOPLOSS = 25
 TARGET = 50
 MAX_TRADES = 2
@@ -21,7 +21,7 @@ MAX_TRADES = 2
 
 # ---------------- LOAD CONFIG ----------------
 if not os.path.exists("config2.json"):
-    logger.error("Missing config.json — create it with api_key, client_id, pin, totp_secret")
+    logger.error("Missing config.json — create it with api_key, id, pin, totp_secret")
     sys.exit(1)
 
 with open("config2.json") as f:
@@ -31,7 +31,7 @@ with open("config2.json") as f:
 # ---------------- LOGIN ----------------
 smartApi = SmartConnect(config["api_key"])
 totp = pyotp.TOTP(config["totp_secret"]).now()
-data = smartApi.generateSession(config["client_id"], config["pin"], totp)
+data = smartApi.generateSession(config["id"], config["pin"], totp)
 
 if not data.get("status"):
     logger.error("Login Failed: %s", data)
