@@ -10,7 +10,7 @@ from SmartApi.smartWebSocketV2 import SmartWebSocketV2
 
 # ---------------- CONFIG ----------------
 DRY_RUN = False   # <--- Toggle this for dry run vs live trading
-LOTS = 2          # Fixed 2 lots (from client)
+LOTS = 2 
 STOPLOSS = 25
 TARGET = 50
 MAX_TRADES = 2
@@ -21,7 +21,7 @@ with open("config2.json") as f:
 # ---------------- LOGIN ----------------
 # smartApi = SmartConnect(config["api_key"])
 # totp = pyotp.TOTP(config["totp_secret"]).now()
-# data = smartApi.generateSession(config["client_id"], config["pin"], totp)
+# data = smartApi.generateSession(config["id"], config["pin"], totp)
 # authToken = data['data']['jwtToken']
 # feedToken = smartApi.getfeedToken()
 
@@ -118,7 +118,7 @@ def monitor_trade(smartApi, authToken, feedToken, symbol, token, side):
     logger.info("Monitoring %s | Entry=%s | SL=%s | Target=%s", symbol, entry_price, sl, target)
     print("c2")
 
-    sws = SmartWebSocketV2(authToken, config["api_key"], config["client_id"], feedToken)
+    sws = SmartWebSocketV2(authToken, config["api_key"], config["id"], feedToken)
     token_list = [{"exchangeType": 2, "tokens": [str(token)]}]  # NFO = 2
 
     # safety / timeout
